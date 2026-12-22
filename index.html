@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="برنامه امتحانات">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>برنامه امتحانات نهم</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131f32;--muted:#9aabc2;--line:#26364d;--accent:#69d5b2}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101c30,#090f1b 55%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;color:#f4f7fb;min-height:100vh}
+main{max-width:680px;margin:auto;padding:22px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.tag{font-size:12px;color:#9cebd2;border:1px solid #326b60;padding:6px 10px;border-radius:30px}
+h1{font-size:25px;margin:22px 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px}.stat b{display:block;font-size:22px}.stat span{font-size:11px;color:var(--muted)}
+.tip{margin:16px 0;background:#142b2b;border:1px solid #28534b;border-radius:14px;padding:12px;color:#bdebdc;font-size:13px;line-height:1.8}
+h2{font-size:17px;margin:23px 0 12px}.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.day{border:1px solid var(--line);background:rgba(19,31,50,.94);border-radius:15px;padding:13px;text-align:right;color:inherit;min-height:116px;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:8px}
+.day:active{transform:scale(.98);background:#1b3047}.daytop{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:14px}.desc{font-size:12px;line-height:1.7;color:#b7c4d5;flex:1}.go{font-size:11px;color:var(--accent);font-weight:700}
+.badge{font-size:10px;border-radius:20px;padding:4px 7px;background:#26364d;color:#c9d8eb}.exam{background:#19473d;color:#a9f2d8}.test{background:#59431c;color:#ffdc91}
+footer{color:#8191a8;font-size:11px;line-height:1.8;margin-top:20px;text-align:center}
+@media(min-width:560px){.days{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head>
+<body><main>
+<div class="top"><span style="font-weight:800">دفتر مطالعه من</span><span class="tag">پایه نهم • نوبت اول</span></div>
+<h1>برنامه امتحانات</h1><p class="sub">۱ تا ۲۴ دی ۱۴۰۵ · روزی ۳ ساعت مطالعه</p>
+<section class="stats"><div class="stat"><b>۲۴</b><span>روز برنامه</span></div><div class="stat"><b>۱۰</b><span>درس امتحانی</span></div><div class="stat"><b>۳</b><span>ساعت روزانه</span></div></section>
+<div class="tip">هر روز را انتخاب کن تا درس همان روز در ChatGPT باز شود. با هم آموزش مفهومی، تمرین و آزمون انجام می‌دهیم.</div>
+<h2>انتخاب روز</h2><section class="days" id="days"></section>
+<footer>برای نصب روی آیفون: سایت را در Safari باز کن، دکمه Share را بزن و سپس Add to Home Screen را انتخاب کن.<br>برای تدریس دقیق، محدوده درس‌ها را هنگام شروع با هم مشخص می‌کنیم.</footer>
+</main>
+<script>
+const days = [{"d": 1, "s": "آمادگی پیام‌های آسمانی و فارسی", "t": "آمادگی"}, {"d": 2, "s": "پیام‌های آسمانی و فارسی", "t": "مطالعه"}, {"d": 3, "s": "پیام‌های آسمانی و فارسی", "t": "مطالعه"}, {"d": 4, "s": "پیام‌های آسمانی و فارسی", "t": "مطالعه"}, {"d": 5, "s": "مرور و آزمون پیام‌ها", "t": "آزمون"}, {"d": 6, "s": "امتحان پیام‌ها؛ سپس فارسی و مطالعات", "t": "امتحان"}, {"d": 7, "s": "فارسی و مطالعات", "t": "مطالعه"}, {"d": 8, "s": "امتحان فارسی؛ سپس مطالعات و عربی", "t": "امتحان"}, {"d": 9, "s": "مطالعات و عربی", "t": "مرور"}, {"d": 10, "s": "امتحان مطالعات؛ سپس عربی و ریاضی", "t": "امتحان"}, {"d": 11, "s": "عربی و ریاضی", "t": "مرور"}, {"d": 12, "s": "امتحان عربی؛ سپس ریاضی و قرآن", "t": "امتحان"}, {"d": 13, "s": "ریاضی و قرآن", "t": "مطالعه"}, {"d": 14, "s": "مرور ریاضی و آزمون؛ قرآن", "t": "آزمون"}, {"d": 15, "s": "امتحان ریاضی؛ سپس قرآن و علوم", "t": "امتحان"}, {"d": 16, "s": "قرآن و علوم", "t": "مطالعه"}, {"d": 17, "s": "امتحان قرآن؛ سپس علوم و زبان", "t": "امتحان"}, {"d": 18, "s": "علوم و زبان", "t": "مرور"}, {"d": 19, "s": "امتحان علوم؛ سپس زبان و املا", "t": "امتحان"}, {"d": 20, "s": "زبان، آزمون و املا", "t": "آزمون"}, {"d": 21, "s": "امتحان زبان؛ سپس املا، نگارش و دفاعی", "t": "امتحان"}, {"d": 22, "s": "امتحان املا؛ سپس نگارش و دفاعی", "t": "امتحان"}, {"d": 23, "s": "امتحان نگارش؛ سپس دفاعی", "t": "امتحان"}, {"d": 24, "s": "امتحان آمادگی دفاعی", "t": "امتحان"}];
+const root=document.getElementById('days');
+days.forEach(x=>{
+ const b=document.createElement('button'); b.className='day';
+ const badge=x.t==='امتحان'?'badge exam':x.t==='آزمون'?'badge test':'badge';
+ b.innerHTML=`<div class="daytop"><span>روز ${x.d} دی</span><span class="${badge}">${x.t}</span></div><div class="desc">${x.s}</div><div class="go">شروع تدریس ←</div>`;
+ b.addEventListener('click',()=>{
+  const q=`برنامه امتحانات نهم: امروز ${x.d} دی است. برنامه امروز: ${x.s}. لطفاً مثل یک معلم حرفه‌ای و در سطح نهم تدریس را شروع کن؛ اگر محدوده دقیق درس‌ها را نمی‌دانی اول از من بپرس، سپس آموزش مفهومی، مثال، تمرین و در پایان آزمون بگیر.`;
+  window.location.href='https://chatgpt.com/?q='+encodeURIComponent(q);
+ }); root.appendChild(b);
+});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script></body></html>
